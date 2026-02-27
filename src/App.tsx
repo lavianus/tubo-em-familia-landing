@@ -72,7 +72,7 @@ function Hero() {
           loop
           playsInline
           className="w-full h-full object-cover opacity-60"
-          src="https://www.dropbox.com/scl/fi/oui51nytkyni7jtcgot6v/V5.-Teaser-Tubo-em-Familia.mov?rlkey=ikvlwx708bw5k5m0xotikdyhu&st=bn9u1cwv&raw=1"
+          src="https://www.dropbox.com/scl/fi/pk2s8su7lld63ov9v2k12/Teaser-Tubo-em-Familia-PAGE.mov?rlkey=mlpixzw6wjwkeig6dwstevkj3&st=1ac9y443&raw=1"
         />
       </motion.div>
 
@@ -139,14 +139,11 @@ function Hero() {
 }
 
 const photos = [
-  { id: 1, title: "Arrumando as pranchas", desc: "A ansiedade antes do voo", img: "https://picsum.photos/seed/surf1/800/1000" },
-  { id: 2, title: "Chegada na Indonésia", desc: "O choque cultural e os sorrisos", img: "https://picsum.photos/seed/surf2/800/1000" },
-  { id: 3, title: "O primeiro mar", desc: "Pai e filhos remando juntos", img: "https://picsum.photos/seed/surf3/800/1000" },
-  { id: 4, title: "Caldo e aprendizado", desc: "A força da natureza ensina", img: "https://picsum.photos/seed/surf4/800/1000" },
-  { id: 5, title: "Tatame improvisado", desc: "Treino de jiu-jitsu no fim de tarde", img: "https://picsum.photos/seed/surf5/800/1000" },
-  { id: 6, title: "Mãe na onda", desc: "O momento de brilhar", img: "https://picsum.photos/seed/surf6/800/1000" },
-  { id: 7, title: "Jantar local", desc: "Comida apimentada e risadas", img: "https://picsum.photos/seed/surf7/800/1000" },
-  { id: 8, title: "Pôr do sol", desc: "A recompensa do dia em família", img: "https://picsum.photos/seed/surf8/800/1000" },
+  { id: 1, title: "Guto", desc: "Arrumando as pranchas", img: "/Guto/guto.jpg" },
+  { id: 2, title: "Lucas", desc: "Chegada na Indonésia", img: "/Lucas/lucas.jpg" },
+  { id: 3, title: "Cauê", desc: "O primeiro mar", img: "/Caue/caue.jpg" },
+  { id: 4, title: "Nino", desc: "Caldo e aprendizado", img: "/Nino/nino.jpg" },
+  { id: 5, title: "Renata", desc: "Tatame improvisado", img: "/Renata/renata.jpg" },
 ];
 
 function Carousel() {
@@ -154,10 +151,10 @@ function Carousel() {
     <section className="py-32 bg-[#050505] relative z-10">
       <div className="max-w-[100rem] mx-auto px-6 mb-20 flex justify-between items-end">
         <h2 className="text-4xl md:text-6xl font-sans font-bold uppercase tracking-tighter text-white">
-          Nossa <span className="font-serif italic text-white/50 font-normal lowercase">jornada</span>
+          Nossa <span className="font-serif italic text-white/50 font-normal lowercase">família</span>
         </h2>
         <p className="hidden md:block text-white/40 font-mono text-sm uppercase tracking-widest">
-          Arraste para explorar
+          Arraste para conhecer
         </p>
       </div>
 
@@ -212,10 +209,10 @@ function About() {
             <h3 className="text-2xl md:text-3xl font-sans font-bold uppercase tracking-tighter">O que você vai sentir</h3>
             <div className="space-y-8">
               {[
-                "A adrenalina de surfar ondas de classe mundial em picos isolados.",
-                "A disciplina do jiu-jitsu aplicada na vida real e na convivência.",
-                "Os perrengues e as alegrias de viajar o mundo com três filhos.",
-                "A conexão profunda que só a natureza pode proporcionar a uma família."
+                "A adrenalina de surfar ondas de classe mundial em picos isolados na Indonésia.",
+                "Aprendendo com o mestre Bruno Santos quebrando nos tubos de Desert.",
+                "Família Ronchi mostrando como é seu lifestyle vivendo no paraíso das Mentawai.",
+                "Cauê realizando o sonho de surfar uma das melhores direitas do mundo, Nias."
               ].map((text, i) => (
                 <motion.div
                   key={i}
@@ -240,7 +237,7 @@ function About() {
             className="relative aspect-[4/5] overflow-hidden bg-black/5"
           >
             <img
-              src="https://picsum.photos/seed/family-portrait/1000/1200"
+              src="/sentir/sentir.jpg"
               alt="Família"
               className="w-full h-full object-cover"
               referrerPolicy="no-referrer"
@@ -255,28 +252,28 @@ function About() {
 const episodes = [
   {
     num: "01",
-    title: "O Salto no Desconhecido",
-    synopsis: "A família desembarca na Indonésia e enfrenta o fuso horário e as estradas caóticas. O primeiro contato com o mar traz surpresas.",
-    tease: "Uma prancha quebrada logo na primeira queda.",
+    title: "Desert Point Entre Amigos",
+    synopsis: "A família desembarca na Indonésia e já vai logo pegar o primeiro swell em Desert Point.",
+    tease: "Guto saindo em um tubo na baforada.",
     img: "https://picsum.photos/seed/ep1/1200/600"
   },
   {
     num: "02",
-    title: "Respeito ao Mar e ao Tatame",
+    title: "Bruno Santos e Família",
     synopsis: "Os dias ganham rotina. Manhãs nas ondas perfeitas e tardes de jiu-jitsu para manter o corpo e a mente fortes.",
     tease: "O filho mais novo encara uma onda que parecia grande demais.",
     img: "https://picsum.photos/seed/ep2/1200/600"
   },
   {
     num: "03",
-    title: "A Tempestade e a Calmaria",
+    title: "Mentawai com a Família Ronchi",
     synopsis: "O clima muda e a família precisa encontrar alternativas. Uma jornada pelo interior da ilha revela uma cultura fascinante.",
     tease: "Um jantar com moradores locais que termina em festa.",
     img: "https://picsum.photos/seed/ep3/1200/600"
   },
   {
     num: "04",
-    title: "O Tubo Perfeito",
+    title: "Direita dos Sonhos",
     synopsis: "O último swell da viagem chega. É a chance de todos pegarem a melhor onda de suas vidas antes de voltar para casa.",
     tease: "O pai e a mãe dividindo a mesma onda no pôr do sol.",
     img: "https://picsum.photos/seed/ep4/1200/600"
