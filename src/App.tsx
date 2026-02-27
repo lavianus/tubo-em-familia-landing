@@ -139,11 +139,11 @@ function Hero() {
 }
 
 const photos = [
-  { id: 1, title: "Guto", desc: "Arrumando as pranchas", img: "/Guto/guto.jpg" },
-  { id: 2, title: "Lucas", desc: "Chegada na Indonésia", img: "/Lucas/lucas.jpg" },
-  { id: 3, title: "Cauê", desc: "O primeiro mar", img: "/Caue/caue.jpg" },
-  { id: 4, title: "Nino", desc: "Caldo e aprendizado", img: "/Nino/nino.jpg" },
-  { id: 5, title: "Renata", desc: "Tatame improvisado", img: "/Renata/renata.jpg" },
+  { id: 1, title: "Guto", desc: "Pai", img: "/Guto/guto.jpg" },
+  { id: 2, title: "Lucas", desc: "Filho mais velho", img: "/Lucas/lucas.jpg" },
+  { id: 3, title: "Cauê", desc: "Filho do meio", img: "/Caue/caue.jpg" },
+  { id: 4, title: "Nino", desc: "Filho mais novo", img: "/Nino/nino.jpg" },
+  { id: 5, title: "Renata", desc: "Mãe", img: "/Renata/renata.jpg" },
 ];
 
 function Carousel() {
