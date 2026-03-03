@@ -255,33 +255,47 @@ const episodes = [
     title: "Desert Point Entre Amigos",
     synopsis: "A família desembarca na Indonésia e já vai logo pegar o primeiro swell em Desert Point.",
     tease: "Guto saindo em um tubo na baforada.",
-    img: "https://picsum.photos/seed/ep1/1200/600"
+    img: "https://picsum.photos/seed/ep1/1200/600",
+    video: "https://www.dropbox.com/scl/fi/tnwa88xxtqbgk5nswaiil/Teaser-Ep-01-WIDE.mov?rlkey=kx1cf3vt5u6uomc72syk9ig8m&raw=1",
+    fullSynopsis: "A história começa em Bali, ponto de partida para uma nova temporada na Indonésia, depois de atravessar o mundo desde São Paulo para viver metade do ano em busca das melhores ondas do planeta. Entre pranchas, malas e reencontros com amigos, a família mergulha novamente na rotina que escolheram para si: dividir a vida entre o Brasil e o mar. O destino é Desert Point, a onda predileta de Guto, onde tubos longos e perfeitos moldam não só o surf, mas também o estilo de vida que compartilham. Entre sessões intensas, refeições simples à beira da praia e a convivência próxima com amigos que também escolheram viver assim, o episódio revela como é construir uma família em movimento, aprendendo a compartilhar ondas, experiências e o tempo — o bem mais precioso de todos. Um começo que apresenta a essência da série: o mar como caminho e a família como base.",
   },
   {
     num: "02",
     title: "Bruno Santos e Família",
     synopsis: "Os dias ganham rotina. Manhãs nas ondas perfeitas e tardes de jiu-jitsu para manter o corpo e a mente fortes.",
     tease: "O filho mais novo encara uma onda que parecia grande demais.",
-    img: "https://picsum.photos/seed/ep2/1200/600"
+    img: "https://picsum.photos/seed/ep2/1200/600",
+    video: "https://www.dropbox.com/scl/fi/w7whb0fgakoo05xux4a5u/EP.02-Teaser-HIGH-WIDE-004.mov?rlkey=664qlzaysj8587in0v7bl27xp&st=d1goj1sd&raw=1",
+    fullSynopsis: "Bruno Santos, um dos maiores tube riders do mundo, recebe Guto e sua família em Desert Point para dias de ondas perfeitas e vida simples. Entre sessões intensas no mar, pescarias e jantares compartilhados, a convivência revela que o surf vai além da performance. Ao lado das filhas e da esposa, Bruno mostra que o verdadeiro legado está na presença, na troca e no amor pelo mar. Um episódio sobre família, amizade e a onda que realmente importa: a que se vive junto.",
   },
   {
     num: "03",
     title: "Mentawai com a Família Ronchi",
     synopsis: "O clima muda e a família precisa encontrar alternativas. Uma jornada pelo interior da ilha revela uma cultura fascinante.",
     tease: "Um jantar com moradores locais que termina em festa.",
-    img: "https://picsum.photos/seed/ep3/1200/600"
+    img: "https://picsum.photos/seed/ep3/1200/600",
+    video: "https://www.dropbox.com/scl/fi/my8i68i7zu364ufdw733i/Ep-03-Teaser.mov?rlkey=yu4wxc16bh0pgcelhrniimh3l&raw=1",
+    fullSynopsis: "Ícaro Ronchi recebe Guto e seus filhos para uma travessia de onze dias pelas ilhas Mentawai, onde o barco deixa de ser apenas base de surf e se transforma em casa. Ao lado de Gabi e do pequeno Nolan, de apenas dois anos, a rotina entre ondas perfeitas, pescarias e cafés demorados revela um novo significado para a vida no mar. Entre o desafio de criar um filho em meio ao oceano e a intensidade das sessões de surf, a convivência mostra que a verdadeira conquista não está apenas nos tubos, mas na intimidade construída em família. Um episódio sobre presença, responsabilidade e o privilégio de viver o oceano juntos.",
   },
   {
     num: "04",
     title: "Direita dos Sonhos",
     synopsis: "O último swell da viagem chega. É a chance de todos pegarem a melhor onda de suas vidas antes de voltar para casa.",
     tease: "O pai e a mãe dividindo a mesma onda no pôr do sol.",
-    img: "https://picsum.photos/seed/ep4/1200/600"
+    img: "https://picsum.photos/seed/ep4/1200/600",
+    video: "https://www.dropbox.com/scl/fi/65cn9jzeo82rwhptg1ac1/Ep-04-wide-Teaser.mov?rlkey=kpcupe948wqqighjhduk32rpp&raw=1",
+    fullSynopsis: "Em Nias, uma das direitas mais perfeitas do mundo, Cauê realiza o sonho que carrega desde criança: surfar a onda que sempre esteve no topo da sua lista. Ao lado do pai Guto, da mãe Renata e do irmão Nino, a família vive dias intensos entre tubos cristalinos, madrugadas de expectativa e a simplicidade de uma rotina de frente para o mar. Enquanto Cauê busca sua conexão definitiva com a onda, Guto enfrenta os próprios limites físicos para estar presente nesse momento, e Renata mostra que o verdadeiro equilíbrio está em manter a família unida, onde quer que estejam. Entre cocos na beira do reef, jantares compartilhados e risadas no vilarejo, o episódio revela que mais do que a performance, o que marca essa viagem é o início de uma relação que vai atravessar gerações. Um capítulo sobre sonho, legado e a força de viver o mar em família.",
   }
 ];
 
 function Episodes() {
   const [hoveredEp, setHoveredEp] = useState<string | null>(null);
+  const [expandedEp, setExpandedEp] = useState<string | null>(null);
+
+  const toggleExpand = (num: string, hasVideo: boolean) => {
+    if (!hasVideo) return;
+    setExpandedEp(prev => prev === num ? null : num);
+  };
 
   return (
     <section className="py-32 bg-[#050505] text-white relative">
@@ -296,48 +310,101 @@ function Episodes() {
         </div>
 
         <div className="flex flex-col border-t border-white/10">
-          {episodes.map((ep, idx) => (
-            <motion.div
-              key={ep.num}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: idx * 0.1 }}
-              onMouseEnter={() => setHoveredEp(ep.num)}
-              onMouseLeave={() => setHoveredEp(null)}
-              className="group relative border-b border-white/10 py-12 md:py-16 cursor-pointer overflow-hidden"
-            >
-              <div
-                className={`absolute inset-0 z-0 transition-opacity duration-700 pointer-events-none hidden md:block ${hoveredEp === ep.num ? 'opacity-40' : 'opacity-0'}`}
+          {episodes.map((ep, idx) => {
+            const isExpanded = expandedEp === ep.num;
+            const hasVideo = !!ep.video;
+
+            return (
+              <motion.div
+                key={ep.num}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: idx * 0.1 }}
+                onMouseEnter={() => setHoveredEp(ep.num)}
+                onMouseLeave={() => setHoveredEp(null)}
+                className="group relative border-b border-white/10 overflow-hidden"
               >
-                <img src={ep.img} alt={ep.title} className="w-full h-full object-cover" referrerPolicy="no-referrer" />
-                <div className="absolute inset-0 bg-gradient-to-r from-[#050505] via-[#050505]/80 to-transparent" />
-              </div>
+                {/* Background image on hover */}
+                <div
+                  className={`absolute inset-0 z-0 transition-opacity duration-700 pointer-events-none hidden md:block ${hoveredEp === ep.num && !isExpanded ? 'opacity-40' : 'opacity-0'}`}
+                >
+                  <img src={ep.img} alt={ep.title} className="w-full h-full object-cover" referrerPolicy="no-referrer" />
+                  <div className="absolute inset-0 bg-gradient-to-r from-[#050505] via-[#050505]/80 to-transparent" />
+                </div>
 
-              <div className="relative z-10 flex flex-col md:flex-row md:items-center gap-8 md:gap-16">
-                <span className="text-4xl md:text-6xl font-serif italic text-white/20 group-hover:text-[#F26419] transition-colors duration-500">
-                  {ep.num}
-                </span>
+                {/* Header row */}
+                <div className="relative z-10 flex flex-col md:flex-row md:items-center gap-8 md:gap-16 py-12 md:py-16">
+                  <span className={`text-4xl md:text-6xl font-serif italic transition-colors duration-500 ${isExpanded ? 'text-[#F26419]' : 'text-white/20 group-hover:text-[#F26419]'}`}>
+                    {ep.num}
+                  </span>
 
-                <div className="flex-1">
-                  <h3 className="text-3xl md:text-5xl font-sans font-bold uppercase tracking-tighter mb-4 group-hover:translate-x-4 transition-transform duration-500">
-                    {ep.title}
-                  </h3>
-                  <div className="grid md:grid-cols-2 gap-8 max-w-4xl opacity-60 group-hover:opacity-100 transition-opacity duration-500">
-                    <p className="font-sans font-light text-lg leading-relaxed">{ep.synopsis}</p>
-                    <div className="border-l border-white/20 pl-6">
-                      <p className="font-mono text-xs uppercase tracking-widest text-[#F26419] mb-2">Cena Destaque</p>
-                      <p className="font-serif italic text-lg">{ep.tease}</p>
+                  <div className="flex-1">
+                    <h3 className={`text-3xl md:text-5xl font-sans font-bold uppercase tracking-tighter mb-4 transition-transform duration-500 ${isExpanded ? 'translate-x-4' : 'group-hover:translate-x-4'}`}>
+                      {ep.title}
+                    </h3>
+                    <div className={`grid md:grid-cols-2 gap-8 max-w-4xl transition-opacity duration-500 ${isExpanded ? 'opacity-100' : 'opacity-60 group-hover:opacity-100'}`}>
+                      <p className="font-sans font-light text-lg leading-relaxed">{ep.synopsis}</p>
+                      <div className="border-l border-white/20 pl-6">
+                        <p className="font-mono text-xs uppercase tracking-widest text-[#F26419] mb-2">Cena Destaque</p>
+                        <p className="font-serif italic text-lg">{ep.tease}</p>
+                      </div>
                     </div>
                   </div>
+
+                  <button
+                    onClick={() => toggleExpand(ep.num, hasVideo)}
+                    className={`hidden md:flex w-16 h-16 rounded-full border items-center justify-center transition-all duration-500 shrink-0 ${
+                      hasVideo
+                        ? isExpanded
+                          ? 'bg-[#F26419] border-[#F26419] text-white rotate-45'
+                          : 'border-white/20 group-hover:bg-white group-hover:text-black'
+                        : 'border-white/10 opacity-30 cursor-default'
+                    }`}
+                  >
+                    <Plus className="w-6 h-6 transition-transform duration-500" />
+                  </button>
                 </div>
 
-                <div className="hidden md:flex w-16 h-16 rounded-full border border-white/20 items-center justify-center group-hover:bg-white group-hover:text-black transition-all duration-500 shrink-0">
-                  <Plus className="w-6 h-6" />
-                </div>
-              </div>
-            </motion.div>
-          ))}
+                {/* Expanded panel */}
+                <AnimatePresence>
+                  {isExpanded && ep.video && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                      className="overflow-hidden"
+                    >
+                      <div className="grid md:grid-cols-2 gap-12 pb-16 items-center">
+                        {/* Sinopse completa */}
+                        <div className="space-y-6">
+                          <p className="font-mono text-xs uppercase tracking-widest text-[#F26419]">Sinopse</p>
+                          <p className="text-2xl md:text-3xl font-serif italic leading-relaxed text-white/80">
+                            {ep.fullSynopsis}
+                          </p>
+                          <div className="flex items-center gap-4 pt-4">
+                            <div className="w-12 h-[2px] bg-[#F26419]" />
+                            <p className="font-mono text-xs uppercase tracking-widest text-white/40">Episódio {ep.num}</p>
+                          </div>
+                        </div>
+
+                        {/* Vídeo */}
+                        <div className="relative aspect-video bg-black overflow-hidden">
+                          <video
+                            src={ep.video}
+                            controls
+                            playsInline
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </section>
