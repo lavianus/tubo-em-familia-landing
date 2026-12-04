@@ -140,7 +140,7 @@ function Hero() {
 
 const photos = [
   { id: 1, title: "Guto", desc: "Pai", img: "/Guto/guto.jpg" },
-  { id: 2, title: "Lucas", desc: "Filho mais velho", img: "/Lucas/lucas.jpg" },
+  { id: 2, title: "Luck", desc: "Filho mais velho", img: "/Lucas/lucas.jpg" },
   { id: 3, title: "Cauê", desc: "Filho do meio", img: "/Caue/caue.jpg" },
   { id: 4, title: "Nino", desc: "Filho mais novo", img: "/Nino/nino.jpg" },
   { id: 5, title: "Renata", desc: "Mãe", img: "/Renata/renata.jpg" },
@@ -411,6 +411,78 @@ function Episodes() {
   );
 }
 
+function PartnershipForm() {
+  const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setStatus('sending');
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    try {
+      const res = await fetch('https://formspree.io/f/xwvalzpq', {
+        method: 'POST',
+        body: data,
+        headers: { Accept: 'application/json' },
+      });
+      if (res.ok) {
+        setStatus('success');
+        form.reset();
+      } else {
+        setStatus('error');
+      }
+    } catch {
+      setStatus('error');
+    }
+  }
+
+  return (
+    <form className="flex flex-col gap-6" onSubmit={handleSubmit}>
+      <div className="relative">
+        <input
+          type="text"
+          name="nome"
+          placeholder="Seu nome"
+          className="w-full bg-transparent border-b-2 border-black/20 py-4 text-2xl font-sans font-light placeholder:text-black/40 focus:outline-none focus:border-black transition-colors"
+          required
+        />
+      </div>
+      <div className="relative">
+        <input
+          type="email"
+          name="email"
+          placeholder="Seu email"
+          className="w-full bg-transparent border-b-2 border-black/20 py-4 text-2xl font-sans font-light placeholder:text-black/40 focus:outline-none focus:border-black transition-colors"
+          required
+        />
+      </div>
+      <div className="relative">
+        <textarea
+          name="mensagem"
+          placeholder="Sua mensagem"
+          rows={4}
+          className="w-full bg-transparent border-b-2 border-black/20 py-4 text-2xl font-sans font-light placeholder:text-black/40 focus:outline-none focus:border-black transition-colors resize-none"
+          required
+        />
+      </div>
+      <button
+        type="submit"
+        disabled={status === 'sending' || status === 'success'}
+        className="mt-4 group relative w-full py-6 bg-black text-white rounded-full font-sans font-bold uppercase tracking-widest text-sm overflow-hidden disabled:opacity-50 transition-opacity"
+      >
+        <span className="relative z-10">
+          {status === 'sending' ? 'Enviando...' : status === 'success' ? 'Mensagem enviada!' : 'Enviar'}
+        </span>
+      </button>
+      {status === 'error' && (
+        <p className="text-black/70 font-mono text-xs uppercase tracking-widest text-center">
+          Erro ao enviar. Tente novamente.
+        </p>
+      )}
+    </form>
+  );
+}
+
 function LeadCapture() {
   return (
     <section className="py-32 md:py-48 bg-[#F26419] text-black relative overflow-hidden">
@@ -423,8 +495,8 @@ function LeadCapture() {
             transition={{ duration: 0.8 }}
             className="text-5xl md:text-7xl lg:text-[6rem] font-sans font-bold uppercase tracking-tighter leading-[0.9] mb-8"
           >
-            Por onde <br />
-            <span className="font-serif italic font-normal">vai passar</span>
+            Fale sobre <br />
+            <span className="font-serif italic font-normal">Parcerias</span>
           </motion.h2>
           <motion.p
             initial={{ opacity: 0 }}
@@ -433,7 +505,7 @@ function LeadCapture() {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="text-xl md:text-3xl font-sans font-light max-w-xl"
           >
-            Estamos definindo a plataforma. Entre na lista e seja o primeiro a saber quando e onde assistir.
+            Quer fazer parte dessa história? Conta pra gente.
           </motion.p>
         </div>
 
@@ -444,35 +516,7 @@ function LeadCapture() {
           transition={{ duration: 0.8, delay: 0.3 }}
           className="w-full max-w-xl"
         >
-          <form className="flex flex-col gap-6" onSubmit={(e) => e.preventDefault()}>
-            <div className="relative">
-              <input
-                type="text"
-                placeholder="Seu nome"
-                className="w-full bg-transparent border-b-2 border-black/20 py-4 text-2xl font-sans font-light placeholder:text-black/40 focus:outline-none focus:border-black transition-colors"
-                required
-              />
-            </div>
-            <div className="relative">
-              <input
-                type="email"
-                placeholder="Seu melhor email"
-                className="w-full bg-transparent border-b-2 border-black/20 py-4 text-2xl font-sans font-light placeholder:text-black/40 focus:outline-none focus:border-black transition-colors"
-                required
-              />
-            </div>
-            <button
-              type="submit"
-              className="mt-8 group relative w-full py-6 bg-black text-white rounded-full font-sans font-bold uppercase tracking-widest text-sm overflow-hidden"
-            >
-              <span className="relative z-10 flex items-center justify-center gap-2">
-                Avisem-me <ArrowRight className="w-4 h-4 group-hover:translate-x-2 transition-transform" />
-              </span>
-            </button>
-            <p className="text-black/50 font-mono text-xs uppercase tracking-widest text-center mt-4">
-              Prometemos não enviar spam.
-            </p>
-          </form>
+          <PartnershipForm />
         </motion.div>
       </div>
     </section>
